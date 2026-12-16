@@ -26,6 +26,7 @@
     .item { display: flex; }
     .tile { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 26px 26px 22px; background: #fff; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
     a.tile:hover, a.tile:focus-visible { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--coral); outline: 0; }
+    .cover { display: block; width: calc(100% + 52px); margin: -26px -26px 0; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 3px solid var(--ink); background: var(--paper); }
     .top { display: flex; align-items: center; gap: 12px; }
     .no { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 20px; font-weight: 800; }
     .tile h3 { margin: 0; font-size: clamp(20px, 2.4vw, 25px); line-height: 1.3; }
@@ -66,13 +67,14 @@
   <script>
     /*
       新增遊戲：把遊戲網頁放在這個專案的最外層，再在下面加一筆。
-      file  檔名（放在別的網站的頁面改用 url 完整網址）　title 標題　tags 標籤　minutes 預設分鐘（不需要可省略）　steps 步驟摘要
+      file  檔名（放在別的網站的頁面改用 url 完整網址）　title 標題　tags 標籤　minutes 預設分鐘（不需要可省略）　steps 步驟摘要　cover 封面圖（放 assets/，16:9）
     */
     /* 改了任何遊戲，就把這個數字改大一點，瀏覽器才會抓新版（避免看到暫存的舊版） */
     const GAME_VER = '20261104rxyzh';
     const PRACTICES = [
       {
         file: 'g01.html',
+        cover: 'assets/cover-g01.webp',
         title: '名字密碼轉換器',
         tags: ['摩斯密碼', '注音數字', '解碼'],
         steps: [
@@ -84,6 +86,7 @@
       },
       {
         file: 'g02.html',
+        cover: 'assets/cover-g02.webp',
         title: '1-16 變色賓果',
         tags: ['賓果', '隨機抽號', '全班一起玩'],
         steps: [
@@ -95,6 +98,7 @@
       },
       {
         file: 'g03.html',
+        cover: 'assets/cover-g03.webp',
         title: '故事賓果：16 道人生求救題',
         tags: ['火柴人密碼', '童話・寓言・名人', '原以為→沒想到→最後'],
         steps: [
@@ -106,6 +110,7 @@
       },
       {
         url: 'https://bobayhsu.github.io/fivestory/vremote/',
+        cover: 'assets/cover-vremote.webp',
         title: '2026 露營晚會歌曲：影片遙控',
         tags: ['露營晚會', '歌曲影片', '手機遙控'],
         steps: [
@@ -121,6 +126,7 @@
     grid.innerHTML = PRACTICES.map((p, i) => `
       <li class="item">
         <a class="tile" href="${p.url ? esc(p.url) : esc(p.file) + '?v=' + GAME_VER}">
+          ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="" loading="lazy">` : ''}
           <div class="top"><span class="no">${i + 1}</span><h3>${esc(p.title)}</h3></div>
           <div class="tags">${p.minutes ? `<span class="tag time">${p.minutes} 分鐘</span>` : ''}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
           ${p.steps && p.steps.length ? `<ol>${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
