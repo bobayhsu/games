@@ -66,7 +66,7 @@
   <script>
     /*
       新增遊戲：把遊戲網頁放在這個專案的最外層，再在下面加一筆。
-      file  檔名　title 標題　tags 標籤　minutes 預設分鐘（不需要可省略）　steps 步驟摘要
+      file  檔名（放在別的網站的頁面改用 url 完整網址）　title 標題　tags 標籤　minutes 預設分鐘（不需要可省略）　steps 步驟摘要
     */
     /* 改了任何遊戲，就把這個數字改大一點，瀏覽器才會抓新版（避免看到暫存的舊版） */
     const GAME_VER = '20261104rxyzh';
@@ -103,6 +103,16 @@
           '原以為、沒想到、最後，也能看完整故事',
           '連成一線，賓果！'
         ]
+      },
+      {
+        url: 'https://bobayhsu.github.io/fivestory/vremote/',
+        title: '2026 露營晚會歌曲：影片遙控',
+        tags: ['露營晚會', '歌曲影片', '手機遙控'],
+        steps: [
+          '桌機選影片資料夾，負責投影播放',
+          '手機用同一個網址打開，就能遙控點歌',
+          '36 宮格或清單選歌，也能隨機播放'
+        ]
       }
     ];
 
@@ -110,7 +120,7 @@
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     grid.innerHTML = PRACTICES.map((p, i) => `
       <li class="item">
-        <a class="tile" href="${esc(p.file)}?v=${GAME_VER}">
+        <a class="tile" href="${p.url ? esc(p.url) : esc(p.file) + '?v=' + GAME_VER}">
           <div class="top"><span class="no">${i + 1}</span><h3>${esc(p.title)}</h3></div>
           <div class="tags">${p.minutes ? `<span class="tag time">${p.minutes} 分鐘</span>` : ''}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
           ${p.steps && p.steps.length ? `<ol>${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
