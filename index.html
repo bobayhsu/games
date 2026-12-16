@@ -36,7 +36,7 @@
     .tile ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; font-size: 16px; line-height: 1.5; font-weight: 700; color: #2c4a55; }
     .go { margin-top: auto; padding-top: 6px; font-weight: 800; color: var(--coral); font-size: 17px; }
 
-    .tile.soon { border-style: dashed; box-shadow: none; background: var(--paper); color: var(--muted); align-items: center; justify-content: center; text-align: center; min-height: 260px; }
+    .tile.soon { border-style: dashed; box-shadow: none; background: var(--paper); color: var(--muted); align-items: center; justify-content: center; text-align: center; min-height: 200px; }
     .tile.soon .no { background: transparent; border: 3px dashed var(--muted); color: var(--muted); }
 
     @media (max-width: 680px) { .intro { box-shadow: 7px 7px 0 var(--gold); } .tile { box-shadow: 6px 6px 0 var(--ink); } }
@@ -125,17 +125,15 @@
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     grid.innerHTML = PRACTICES.map((p, i) => `
       <li class="item">
-        <a class="tile" href="${p.url ? esc(p.url) : esc(p.file) + '?v=' + GAME_VER}">
+        <a class="tile" href="${p.url ? esc(p.url) : esc(p.file) + '?v=' + GAME_VER}" aria-label="開始遊戲：${esc(p.title)}">
           ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="" loading="lazy">` : ''}
           <div class="top"><span class="no">${i + 1}</span><h3>${esc(p.title)}</h3></div>
-          <div class="tags">${p.minutes ? `<span class="tag time">${p.minutes} 分鐘</span>` : ''}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-          ${p.steps && p.steps.length ? `<ol>${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
-          <span class="go">開始遊戲 →</span>
         </a>
       </li>`).join('') + `
       <li class="item">
         <div class="tile soon"><span class="no">+</span><h3>更多遊戲，陸續加入</h3></div>
       </li>`;
+    /* 2026-12-16：卡片只顯示封面、編號與大標（tags、steps 保留在資料裡，不顯示） */
     /* 用 replace 換頁，分頁的瀏覽紀錄維持一筆，「離開練習」才能關閉分頁 */
     grid.addEventListener('click', e => { const a = e.target.closest('a.tile'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); location.replace(a.href); });
     document.getElementById('count').textContent = `共 ${PRACTICES.length} 個遊戲`;
